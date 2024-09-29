@@ -47,7 +47,7 @@ To download and install Elasticsearch, open a terminal window and use the comman
 **win:**
 
    1.Download the Elasticsearch 6.6.0 Windows zip file from the [Elasticsearch download](https://www.elastic.co/downloads/elasticsearch) page.  
-   2.Extract the contents of the zip file to a directory on your computer, for example, C:\Program Files.  
+   2.Extract the contents of the zip file to a directory on your computer, for example, `C:\Program Files`.  
    3.Open a command prompt as an Administrator and navigate to the directory that contains the extracted files, for example:  
 
    `cd C:\Program Files\elasticsearch-6.6.0`
@@ -67,32 +67,32 @@ To test that the Elasticsearch daemon is up and running, try sending an HTTP GET
 On Windows, if you don’t have cURL installed, point your browser to the URL.
 
 You should see a response similar to this:
-
+``` 
 {  
-  `"name" : "QtI5dUu",`     
-  `"cluster_name" : "elasticsearch",`    
-  `"cluster_uuid" : "DMXhqzzjTGqEtDlkaMOzlA",`    
-  `"version" : {`      
-    `"number" : "6.6.0",`      
-    `"build_flavor" : "default",`      
-    `"build_type" : "tar",`      
-    `"build_hash" : "00d8bc1",`      
-    `"build_date" : "2018-06-06T16:48:02.249996Z",`      
-    `"build_snapshot" : false,`      
-    `"lucene_version" : "7.3.1",`      
-    `"minimum_wire_compatibility_version" : "5.6.0",`      
-    `"minimum_index_compatibility_version" : "5.0.0"`      
-  `},`     
-  `"tagline" : "You Know, for Search"`     
+  "name" : "QtI5dUu",
+  "cluster_name" : "elasticsearch",
+  "cluster_uuid" : "DMXhqzzjTGqEtDlkaMOzlA",    
+  "version" : {
+    "number" : "6.6.0",
+    "build_flavor" : "default",      
+    "build_type" : "tar",   
+    "build_hash" : "00d8bc1",      
+    "build_date" : "2018-06-06T16:48:02.249996Z",     
+    "build_snapshot" : false,      
+    "lucene_version" : "7.3.1",      
+    "minimum_wire_compatibility_version" : "5.6.0",      
+    "minimum_index_compatibility_version" : "5.0.0"      
+  },     
+  "tagline" : "You Know, for Search"     
 }
-
+```
 # Install Kibana
 
 [Kibana](https://www.elastic.co/products/kibana) is an open source analytics and visualization platform designed to work with Elasticsearch. You use Kibana to search, view, and interact with data stored in Elasticsearch indices. You can easily perform advanced data analysis and visualize your data in a variety of charts, tables, and maps.
 
 If you are running our hosted Elasticsearch Service on [Elastic Cloud](https://www.elastic.co/cloud), then [Kibana can be enabled](https://www.elastic.co/guide/en/cloud/current/ec-enable-kibana.html) with the flick of a switch.
 
-We recommend that you install Kibana on the same server as Elasticsearch, but it is not required. If you install the products on different servers, you’ll need to change the URL (IP:PORT) of the Elasticsearch server in the Kibana configuration file, **kibana.yml**, before starting Kibana.
+We recommend that you install Kibana on the same server as Elasticsearch, but it is not required. If you install the products on different servers, you’ll need to change the URL (IP:PORT) of the Elasticsearch server in the Kibana configuration file, `kibana.yml`, before starting Kibana.
 
 To download and install Kibana, open a terminal window and use the commands that work with your system:
 
@@ -113,7 +113,7 @@ To download and install Kibana, open a terminal window and use the commands that
 **win:**
 
    1.Download the Kibana 6.6.0 Windows zip file from the [Kibana download](https://www.elastic.co/downloads/kibana)page.  
-   2.Extract the contents of the zip file to a directory on your computer, for example, **C:\Program Files**.    
+   2.Extract the contents of the zip file to a directory on your computer, for example, `C:\Program Files`.    
    3.Open a command prompt as an Administrator and navigate to the directory that contains the extracted files, for example:
 
    `cd C:\Program Files\kibana-6.6.0-windows`    
@@ -132,7 +132,7 @@ To launch the Kibana web interface, point your browser to port 5601. For example
 
 The Beats are open source data shippers that you install as agents on your servers to send operational data to Elasticsearch. Beats can send data directly to Elasticsearch or via Logstash, where you can further process and enhance the data.
 
-Each Beat is a separately installable product. In this tutorial, you learn how to install and run Metricbeat with the **system** module enabled to collect system metrics.
+Each Beat is a separately installable product. In this tutorial, you learn how to install and run Metricbeat with the `system` module enabled to collect system metrics.
 
 To learn more about installing and configuring other Beats, see the Getting Started documentation:
 
@@ -181,7 +181,7 @@ To download and install Metricbeat, open a terminal window and use the commands 
 
 For other operating systems, go to the [Beats download](https://www.elastic.co/downloads/beats) page.
 
-# Ship system metrics to Elasticsearch
+### Ship system metrics to Elasticsearch
 
 Metricbeat provides pre-built modules that you can use to rapidly implement and deploy a system monitoring solution, complete with sample dashboards and data visualizations, in about 5 minutes.
 
@@ -202,38 +202,220 @@ To set up the `system` module and start collecting system metrics:
 **win:**  
 `PS C:\Program Files\Metricbeat> .\metricbeat.exe modules enable system`  
 
-    Set up the initial environment:
+2.Set up the initial environment:  
 
-    deb and rpm:
+**deb and rpm:**
 
-    mac:
+**mac:**
 
-    win:
+**win:**
 
-    PS C:\Program Files\Metricbeat> metricbeat.exe setup -e
+`PS C:\Program Files\Metricbeat> metricbeat.exe setup -e`  
 
-    The setup command loads the Kibana dashboards. If the dashboards are already set up, omit this command. The -e flag is optional and sends output to standard error instead of syslog.
+The `setup` command loads the Kibana dashboards. If the dashboards are already set up, omit this command.  
+The `-e` flag is optional and sends output to standard error instead of syslog.
 
-    Start Metricbeat:
+3.Start Metricbeat:
 
-    deb and rpm:
+**deb and rpm:**
 
-    sudo service metricbeat start
+`sudo service metricbeat start`
 
-    mac:
+**mac:**
 
-    win:
+**win:**
 
-    PS C:\Program Files\Metricbeat> Start-Service metricbeat
+`PS C:\Program Files\Metricbeat> Start-Service metricbeat`  
 
 Metricbeat runs and starts sending system metrics to Elasticsearch.
 
-   
+### Visualize system metrics in Kibana
 
+To visualize system metrics, open your browser and navigate to the Metricbeat system overview dashboard: http://localhost:5601/app/kibana#/dashboard/Metricbeat-system-overview
 
+If you don’t see data in Kibana, try changing the date range to a larger range. By default, Kibana shows the last 15 minutes. If you see errors, make sure Metricbeat is running, then refresh the page.  
 
+Metricbeat system overview  
+Click **Host Overview** to see detailed metrics about the selected host.
 
+Metricbeat host overview  
+Now that you know how to set up the simplest architecture for the Elastic Stack—one or more Beats sending event data directly to an Elasticsearch instance running on the same server—let’s add Logstash.
 
+# Install Logstash
 
+[Logstash](https://www.elastic.co/products/logstash) is a powerful tool that integrates with a wide variety of deployments. It offers a large selection of plugins to help you parse, enrich, transform, and buffer data from a variety of sources.
 
+To download and install Logstash, open a terminal window and use the commands that work with your system:
+
+**deb:**
+
+`curl -L -O` https://artifacts.elastic.co/downloads/logstash/logstash-6.6.0.deb  
+`sudo dpkg -i logstash-6.6.0.deb`
+ 
+**rpm:**
+
+`curl -L -O` https://artifacts.elastic.co/downloads/logstash/logstash-6.6.0.rpm  
+`sudo rpm -i logstash-6.6.0.rpm`
+
+**mac:**
+
+`curl -L -O` https://artifacts.elastic.co/downloads/logstash/logstash-6.6.0.tar.gz  
+`tar -xzvf logstash-6.6.0.tar.gz`
+
+**win:**
+
+1.Download the Logstash 6.6.0 Windows zip file from the [Logstash download](https://www.elastic.co/downloads/logstash)page.  
+2.Extract the contents of the zip file to a directory on your computer, for example, C:\Program Files. Use a short path (fewer than 30 characters) to avoid running into file path length limitations on Windows.
+
+For other operating systems, go to the [Logstash download](https://www.elastic.co/downloads/logstash) page.
+
+To learn more about installing, configuring, and running Logstash, read the[Logstash Reference](http://www.elastic.co/guide/en/logstash/6.6/index.html).
+
+### Configure Logstash to listen for Beats input
+
+Logstash provides [input plugins](http://www.elastic.co/guide/en/logstash/6.6/input-plugins.html) for reading from a variety of inputs. In this tutorial, you create a Logstash pipeline configuration that listens for Beats input and sends the received events to the Elasticsearch output.
+
+To configure Logstash:
+
+1.Create a new Logstash pipeline configuration file called `demo-metrics-pipeline.conf`. If you installed Logstash as a deb or rpm package, create the file in the Logstash `config` directory. The file must contain:
+
+* An input stage that configures Logstash to listen on port 5044 for incoming Beats connections.
+* An output stage that indexes events into Elasticsearch. The output stage also configures Logstash to write to the Metricbeat index.
+
+ For example:
+```
+ input {
+  beats {
+    port => 5044
+  }
+}
+
+# The filter part of this file is commented out to indicate that it
+# is optional.
+# filter {
+#
+# }
+
+output {
+  elasticsearch {
+    hosts => "localhost:9200"
+    manage_template => false
+    index => "%{[@metadata][beat]}-%{[@metadata][version]}-%{+YYYY.MM.dd}"
+  }
+}
+```
+When you start Logstash with this pipeline configuration, Beats events are routed through Logstash, where you have full access to Logstash capabilities for collecting, enriching, and transforming data.
+
+### Start Logstash
+
+Use the command that works with your system. If you installed Logstash as a deb or rpm package, make sure the config file is in the `config` directory.
+
+**deb:**
+
+`sudo /etc/init.d/logstash start`
+
+**rpm:**
+
+`sudo service logstash start`
+
+**mac:**
+
+`./bin/logstash -f demo-metrics-pipeline.conf`
+
+**win:**
+
+`bin\logstash.bat -f demo-metrics-pipeline.conf`
+
+If you receive JVM error messages, check your Java version as shown in[Installing Logstash](http://www.elastic.co/guide/en/logstash/6.6/installing-logstash.html).
+
+Logstash starts listening for events from the Beats input. Next you need to configure Metricbeat to send events to Logstash.
+
+### Configure Metricbeat to send events to Logstasth
+
+Metricbeat sends events to Elasticsearch by default. To send events to Logstash, modify the Metricbeat configuration file, `metricbeat.yml`. You’ll find this file under the Metricbeat install directory, or `/etc/metricbeat` for rpm and deb.
+
+Disable the `output.elasticsearch` section by commenting it out, then enable the `output.logstash` section by uncommenting it:
+```
+#-------------------------- Elasticsearch output ------------------------------
+#output.elasticsearch:
+  # Array of hosts to connect to.
+  #hosts: ["localhost:9200"]
+.
+.
+.
+#----------------------------- Logstash output --------------------------------
+output.logstash:
+  # The Logstash hosts
+  hosts: ["localhost:5044"]
+```
+
+Save the file, then restart Metricbeat to apply the configuration changes.
+
+Logstash reads from the Beats input and indexes events into Elasticsearch. You haven’t defined a filter section yet, so Logstash simply forwards events to Elasticsearch without additional processing. Next, you learn how to define the filter stage.
+
+### Define a filter to extract data from a field
+
+The system metrics collected by Metricbeat include a field called `cmdline` that contains the full command-line arguments used to start system processes. For example:
+```
+"cmdline": "/Applications/Firefox.app/Contents/MacOS/plugin-container.app/Contents/MacOS/plugin-container -childID 3
+-isForBrowser -boolPrefs 36:1|299:0| -stringPrefs 285:38;{b77ae304-9f53-a248-8bd4-a243dbf2cab1}| -schedulerPrefs
+0001,2 -greomni /Applications/Firefox.app/Contents/Resources/omni.ja -appomni
+/Applications/Firefox.app/Contents/Resources/browser/omni.ja -appdir
+/Applications/Firefox.app/Contents/Resources/browser -profile
+/Users/dedemorton/Library/Application Support/Firefox/Profiles/mftvzeod.default-1468353066634
+99468 gecko-crash-server-pipe.99468 org.mozilla.machname.1911848630 tab"
+```
+
+Rather than sending the whole command-line argument to Elasticsearch, you might want to send just the command’s path. One way to do that is by using a Grok filter. Learning Grok is beyond the scope of this tutorial, but if you want to learn more, see the [Grok filter plugin](http://www.elastic.co/guide/en/logstash/6.6/plugins-filters-grok.html) documentation.
+
+To extract the path, add the following Grok filter between the input and output sections in the Logstash config file that you created earlier:
+
+Uses a pattern to match the path, then stores the path in a field called`cmdline_path`.
+
+Removes the original field, `cmdline`, so it’s not indexed in Elasticsearch.
+
+When you’re done, the full configuration file should look like this:
+```
+input {
+  beats {
+    port => 5044
+  }
+}
+
+filter {
+  if [system][process] {
+    if [system][process][cmdline] {
+      grok {
+        match => {
+          "[system][process][cmdline]" => "^%{PATH:[system][process][cmdline_path]}"
+        }
+        remove_field => "[system][process][cmdline]"
+      }
+    }
+  }
+}
+
+output {
+  elasticsearch {
+    hosts => "localhost:9200"
+    manage_template => false
+    index => "%{[@metadata][beat]}-%{[@metadata][version]}-%{+YYYY.MM.dd}"
+  }
+}
+```
+
+Restart Logstash to pick up the changes. The event now includes a field called`cmdline_path` that contains the command path:
+
+`"cmdline_path": "/Applications/Firefox.app/Contents/MacOS/plugin-container.app/Contents/MacOS/plugin-cont`
+
+### What’s next?
+
+Congratulations! You’ve successfully set up the Elastic Stack. You learned how to stream system metrics to Elasticsearch and visualize the data in Kibana. You also learned how to use Logstash to filter events collected by Metricbeat.
+
+Next, you’ll want to set up the Elastic Stack security features and activate your trial license so you can unlock the full capabilities of the Elastic Stack. To learn how, read:
+
+* [Securin Elastic Stack](https://www.elastic.co/guide/en/elastic-stack-overview/6.6/elasticsearch-security.html)
+* [License Management](https://www.elastic.co/guide/en/elastic-stack-overview/6.6/license-management.html)
+
+Later, when you’re ready to set up a production environment, also see the[Elastic Stack Installation and Upgrade Guide](http://www.elastic.co/guide/en/elastic-stack/6.6/installing-elastic-stack.html).
 
